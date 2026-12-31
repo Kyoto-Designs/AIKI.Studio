@@ -53,6 +53,7 @@ struct ChatView: View {
             .sheet(item: Binding(get: { sheet.map { SheetID(id: $0) } }, set: { sheet = $0?.id })) { item in
                 Group {
                     switch item.id {
+                    case "local": LocalSpikeView()
                     case "models": ModelsView()
                     case "studio": StudioView()
                     case "github": GitHubView()
@@ -136,6 +137,7 @@ struct ChatView: View {
     var composer: some View {
         HStack(alignment: .bottom, spacing: 8) {
             Menu {
+                Button { sheet = "local" } label: { Label("IA Local · Etapa 0", systemImage: "brain") }
                 Button { sheet = "models" } label: { Label("Modelos", systemImage: "cpu") }
                 Button { sheet = "studio" } label: { Label("Studio HTML / SVG / JS", systemImage: "paintbrush.pointed") }
                 Button { sheet = "github" } label: { Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right") }
