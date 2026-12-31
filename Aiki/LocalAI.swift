@@ -169,7 +169,7 @@ enum MemoryInfo {
 // MARK: - Motor llama.cpp (actor dono dos ponteiros C)
 
 enum LlamaError: LocalizedError {
-    case notDownloaded, alreadyLoaded, loadFailed, contextFailed, tokenizeFailed, decodeFailed, lowMemory(Int)
+    case notDownloaded, alreadyLoaded, loadFailed, contextFailed, tokenizeFailed, decodeFailed, lowMemory(Int), frameworkUnavailable
     var errorDescription: String? {
         switch self {
         case .notDownloaded: return "Modelo não descarregado ou incompleto."
@@ -179,8 +179,16 @@ enum LlamaError: LocalizedError {
         case .tokenizeFailed: return "Tokenização falhou."
         case .decodeFailed: return "llama_decode falhou."
         case .lowMemory(let mb): return "Memória livre insuficiente: \(mb) MB. Fecha outras apps e tenta de novo."
+        case .frameworkUnavailable: return "llama.framework não carregou (assinatura do KSign?). A app abre, mas a IA local fica indisponível nesta instalação."
         }
     }
+}
+
+enum LlamaAvailability {
+    // Weak-link: se o KSign não assinar a framework aninhada, o dyld deixa a
+    // app abrir com os símbolos a null em vez de a matar no arranque.
+    // Nunca chamar llama_* sem passar por aqui.
+    static var isAvailable: Bool { dlsym(UnsafeMutableRawPointer(bitPattern: -2), "llama_version") != nil }
 }
 
 actor LlamaEngine {
@@ -194,6 +202,7 @@ actor LlamaEngine {
     var isLoaded: Bool { model != nil }
 
     func load(_ m: ModelSpec, contextTokens: UInt32 = 2048) throws -> String {
+        guard LlamaAvailability.isAvailable else { throw LlamaError.frameworkUnavailable }
         guard model == nil else { throw LlamaError.alreadyLoaded }
         guard ModelStore.isComplete(m) else { throw LlamaError.notDownloaded }
         // Gate: modelo mmap + KV q8_0 (2048) + buffers Metal + UI. Sem entitlement
@@ -226,6 +235,7 @@ actor LlamaEngine {
 
     func unload() {
         cancelFlag = true
+        guard LlamaAvailability.isAvailable else { ctx = nil; model = nil; loadedID = nil; return }
         if let ctx { llama_free(ctx) }
         if let model { llama_model_free(model) }
         ctx = nil; model = nil; loadedID = nil
@@ -246,6 +256,7 @@ actor LlamaEngine {
     }
 
     private func run(prompt: String, maxTokens: Int, emit: (String) -> Void) throws {
+        guard LlamaAvailability.isAvailable else { throw LlamaError.frameworkUnavailable }
         guard let model, let ctx else { throw LlamaError.notDownloaded }
         cancelFlag = false
         let vocab = llama_model_get_vocab(model)
@@ -357,7 +368,7 @@ struct LocalSpikeView: View {
                                     do { addLog(try await LlamaEngine.shared.load(spec)); loaded = true }
                                     catch { addLog("ERRO: \(error.localizedDescription)") }
                                 }
-                            }.disabled(!ModelStore.isComplete(spec))
+                            }.disabled(!ModelStore.isComplete(spec) || !LlamaAvailability.isAvailable)
                         }
                         Spacer()
                         if tokPerSec > 0 { Text("\(tokPerSec, specifier: "%.1f") tok/s").font(.caption.monospaced()) }
@@ -382,6 +393,7 @@ struct LocalSpikeView: View {
             .navigationTitle("Etapa 0 · IA Local")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Fechar") { dismiss() } } }
             .onAppear {
+                addLog(LlamaAvailability.isAvailable ? "llama.framework carregada OK" : "AVISO: llama.framework NÃO carregou — IA local indisponível, resto da app normal")
                 dl.onDone = { m in addLog("download completo: \(m.file) (\(ModelStore.localBytes(m)) bytes)") }
                 let mon = NWPathMonitor(); monitor = mon
                 mon.pathUpdateHandler = { p in Task { @MainActor in netStatus = p.status == .satisfied ? "online" : "OFFLINE" } }
