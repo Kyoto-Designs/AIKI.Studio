@@ -7,7 +7,7 @@ import LlamaKit
 
 // MARK: - Catálogo (manifesto extensível; metadados verificados na API HF em 2026-12-31)
 
-struct ModelSpec: Identifiable, Codable, Equatable {
+struct ModelSpec: Identifiable, Codable, Equatable, Hashable {
     let id: String
     let name: String
     let params: String
