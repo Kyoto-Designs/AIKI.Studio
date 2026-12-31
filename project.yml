@@ -79,6 +79,7 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         SWIFT_OPTIMIZATION_LEVEL: "-O"
         ENABLE_TESTABILITY: YES
+        OTHER_LDFLAGS: "-lc++ -framework Metal -framework Accelerate -framework Foundation"
 
   AikiTests:
     type: bundle.unit-test
