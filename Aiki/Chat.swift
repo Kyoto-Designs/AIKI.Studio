@@ -67,7 +67,7 @@ struct ChatView: View {
     }
     var welcome: some View {
         VStack(spacing: 14) {
-            Image(systemName: "sparkles").font(.system(size: 54)).foregroundStyle(.pink)
+            AikiLogo(size: 96)
             Text("Olá, eu sou a Aiki ✨").font(.title.bold()).foregroundStyle(.white)
             Text("Escreve e vê o AIki Preview responder em tempo real.\nExperimenta: \"Que horas são no Japão?\"")
                 .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
