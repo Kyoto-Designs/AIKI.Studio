@@ -63,7 +63,7 @@ struct SettingsView: View {
                             } } }
                     }.padding(14).glass(18).foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Aiki Studio 1.0").bold().foregroundStyle(.white)
+                        HStack { AikiLogo(size: 44); Text("Aiki Studio 1.0").bold() }.foregroundStyle(.white)
                         Text("Chat IA · AIki Preview · Hugging Face · HTML/SVG/JS ao vivo · GitHub · 20+ ferramentas. Feito para o Pan 🖤")
                             .font(.caption).foregroundStyle(.white.opacity(0.8))
                         Link("huggingface.co", destination: URL(string: "https://huggingface.co")!)
