@@ -1,4 +1,6 @@
 import SwiftUI
+import Foundation
+import Darwin
 import CryptoKit
 import Network
 import LlamaKit
@@ -272,7 +274,8 @@ actor LlamaEngine {
         llama_sampler_chain_add(sampler, llama_sampler_init_dist(42))
         defer { llama_sampler_free(sampler) }
 
-        var batch = llama_batch_get_one(&tokens, Int32(tokens.count))
+        var current = tokens
+        var batch = llama_batch_get_one(&current, Int32(current.count))
         var produced = 0
         var pending = Data()
         while produced < maxTokens {
@@ -287,8 +290,8 @@ actor LlamaEngine {
                 if let s = String(data: pending, encoding: .utf8) { emit(s); pending.removeAll() }
             }
             produced += 1
-            var next = [tok]
-            batch = llama_batch_get_one(&next, 1)
+            current = [tok]
+            batch = llama_batch_get_one(&current, 1)
         }
         if !pending.isEmpty, let s = String(data: pending, encoding: .utf8) { emit(s) }
     }
@@ -307,6 +310,7 @@ struct LocalSpikeView: View {
     @State var verified: Bool?
     @State var tokPerSec: Double = 0
     @State var netStatus = "?"
+    @State var monitor: NWPathMonitor?
     @Environment(\.dismiss) var dismiss
 
     func addLog(_ s: String) { log.append(s) }
@@ -379,7 +383,7 @@ struct LocalSpikeView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Fechar") { dismiss() } } }
             .onAppear {
                 dl.onDone = { m in addLog("download completo: \(m.file) (\(ModelStore.localBytes(m)) bytes)") }
-                let mon = NWPathMonitor()
+                let mon = NWPathMonitor(); monitor = mon
                 mon.pathUpdateHandler = { p in Task { @MainActor in netStatus = p.status == .satisfied ? "online" : "OFFLINE" } }
                 mon.start(queue: .global())
             }
