@@ -48,8 +48,16 @@ targets:
           python3 - <<'PY'
           import subprocess, os, glob
           sdk=subprocess.check_output(["xcrun","--sdk","iphoneos","--show-sdk-path"],text=True).strip()
-          files=[f for f in sorted(glob.glob(os.path.join(os.environ["SRCROOT"],"Aiki","*.swift"))) if not f.endswith("LocalAI.swift")]
-          r=subprocess.run(["xcrun","swiftc","-typecheck","-sdk",sdk,"-target","arm64-apple-ios17.0","-parse-as-library"]+files,capture_output=True,text=True)
+          files=sorted(glob.glob(os.path.join(os.environ["SRCROOT"],"Aiki","*.swift")))
+          roots=[os.environ.get("BUILD_DIR",""), os.environ.get("DERIVED_SOURCES_DIR",""), os.path.expanduser("~/Library/Developer/Xcode/DerivedData")]
+          inc=[]
+          for r in roots:
+              for m in glob.glob(os.path.join(r,"**","LlamaKit.swiftmodule"),recursive=True):
+                  inc += ["-I", os.path.dirname(m)]
+              for m in glob.glob(os.path.join(r,"**","llama.framework"),recursive=True):
+                  inc += ["-F", os.path.dirname(m)]
+          print("diag inc", inc, flush=True)
+          r=subprocess.run(["xcrun","swiftc","-typecheck","-sdk",sdk,"-target","arm64-apple-ios17.0","-parse-as-library"]+inc+files,capture_output=True,text=True)
           for line in (r.stderr+r.stdout).splitlines():
               if "error:" in line: print("::error::"+line.replace("%","%25")[:900],flush=True)
           print("typecheck rc",r.returncode,flush=True)
