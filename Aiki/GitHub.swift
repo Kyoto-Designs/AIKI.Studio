@@ -17,13 +17,13 @@ struct GitHubView: View {
         NavigationStack {
             ZStack { AuroraBackground()
                 ScrollView { VStack(alignment: .leading, spacing: 16) {
-                    Text("🐙 GitHub").font(.largeTitle.bold()).foregroundStyle(.white)
+                    Text("GitHub").font(.title2.weight(.semibold)).foregroundStyle(.white)
                     Text("Ligação não-oficial via API com o teu Personal Access Token (guardado no Keychain). Cria em github.com/settings/tokens com permissão repo.")
                         .foregroundStyle(.white.opacity(0.8))
                     SecureField("ghp_… token", text: $token).padding(12).glass(16)
                     HStack {
                         Button("Guardar e ligar") { Keychain.set(token, "ghToken"); Task { await connect() } }
-                            .buttonStyle(.borderedProminent).tint(.pink)
+                            .buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
                         if !user.isEmpty { Text("@\(user)").bold().foregroundStyle(.white) }
                     }
                     if !status.isEmpty { Text(status).font(.caption).foregroundStyle(.white.opacity(0.85)) }
@@ -41,16 +41,16 @@ struct GitHubView: View {
                     Divider().background(.white.opacity(0.3))
                     Text("➕ Criar repositório").font(.headline).foregroundStyle(.white)
                     HStack { TextField("nome-do-repo", text: $newRepo).padding(12).glass(16)
-                        Button("Criar") { Task { await createRepo() } }.buttonStyle(.borderedProminent).tint(.pink) }
+                        Button("Criar") { Task { await createRepo() } }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6")) }
                     Text("⬆ Enviar ficheiro (commit)").font(.headline).foregroundStyle(.white)
                     TextField("repositório", text: $pushRepo).padding(12).glass(16)
                     TextField("caminho/ficheiro.html", text: $pushPath).padding(12).glass(16)
                     TextEditor(text: $pushContent).frame(height: 140).scrollContentBackground(.hidden).padding(8).glass(16)
-                    Button("Commit para o GitHub") { Task { await pushFile() } }.buttonStyle(.borderedProminent).tint(.pink)
+                    Button("Commit para o GitHub") { Task { await pushFile() } }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
                     Text("📝 Nova issue").font(.headline).foregroundStyle(.white)
                     HStack { TextField("Título da issue", text: $issueTitle).padding(12).glass(16)
                         Button("Abrir") { Task { await createIssue() } }.buttonStyle(.bordered) }
-                }.padding() }
+                }.padding(20).frame(maxWidth:680).frame(maxWidth:.infinity) }
             }.navigationTitle("GitHub")
             .onReceive(NotificationCenter.default.publisher(for: .aikiGitHub)) { n in
                 if let s = n.object as? String { pushContent = s; status = "Código recebido do Studio/chat — escolhe repo e faz commit ⬆" }

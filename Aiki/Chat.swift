@@ -16,6 +16,7 @@ struct ChatView: View {
     @State var showHistory = false
     @State var photo: PhotosPickerItem?
     @State var listening = false
+    @State var sheet: String?
 
     var conv: Conversation? { store.conversations.first { $0.id == convId } }
     var preview: PreviewResult { previewOn ? aikiPreview(input) : PreviewResult() }
@@ -24,63 +25,84 @@ struct ChatView: View {
         NavigationStack {
             ZStack {
                 AuroraBackground()
-                VStack(spacing: 10) {
-                    personaBar
+                VStack(spacing: 0) {
+                    modelBar
                     ScrollViewReader { proxy in
                         ScrollView {
                             LazyVStack(spacing: 12) {
                                 if conv == nil || conv!.messages.isEmpty { welcome }
                                 ForEach(conv?.messages ?? []) { m in bubble(m).id(m.id) }
                                 if busy { HStack { ProgressView(); Text("A pensar…").foregroundStyle(.secondary); Spacer() }.padding(.horizontal) }
-                            }.padding()
+                            }.padding(.horizontal,20).padding(.vertical,16).frame(maxWidth:680).frame(maxWidth:.infinity)
                         }
                         .onChange(of: conv?.messages.count) { _ in
                             if let last = conv?.messages.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
                         }
                     }
-                    if preview.kind != .none { AikiPreviewCard(r: preview).padding(.horizontal).animation(.spring, value: preview.title + preview.value) }
+                    if preview.kind != .none { AikiPreviewCard(r: preview).padding(.horizontal,20).frame(maxWidth:680).animation(.spring, value: preview.title + preview.value) }
                     composer
                 }
             }
-            .navigationTitle("Aiki Studio")
+            .navigationTitle("Aiki").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button { showHistory = true } label: { Image(systemName: "clock.arrow.circlepath") } }
+                ToolbarItem(placement: .topBarTrailing) { Button { sheet = "settings" } label: { Image(systemName: "gearshape") } }
                 ToolbarItem(placement: .topBarTrailing) { Button { newChat() } label: { Image(systemName: "square.and.pencil") } }
             }
             .sheet(isPresented: $showHistory) { historySheet }
+            .sheet(item: Binding(get: { sheet.map { SheetID(id: $0) } }, set: { sheet = $0?.id })) { item in
+                Group {
+                    switch item.id {
+                    case "models": ModelsView()
+                    case "studio": StudioView()
+                    case "github": GitHubView()
+                    case "tools": ToolsView()
+                    default: SettingsView()
+                    }
+                }.presentationDragIndicator(.visible)
+            }
             .onChange(of: photo) { _ in Task { await ocrPhoto() } }
         }
     }
-    var personaBar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack {
-                ForEach(store.personas) { p in
-                    Button { persona = p.name } label: {
-                        Label(p.name, systemImage: p.icon).font(.subheadline.bold())
-                            .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(persona == p.name ? Color.pink.opacity(0.85) : Color.white.opacity(0.12), in: Capsule())
-                            .foregroundStyle(.white)
-                    }
-                }
-            }.padding(.horizontal)
-        }
+    var modelBar: some View {
+        HStack(spacing: 8) {
+            Menu {
+                ForEach(store.personas) { p in Button { persona = p.name } label: { Label(p.name, systemImage: p.icon) } }
+                Divider()
+                Button { sheet = "models" } label: { Label("Modelos Hugging Face", systemImage: "cpu") }
+            } label: {
+                HStack(spacing: 6) {
+                    Circle().fill(Color(hex: "8B7CF6")).frame(width: 7, height: 7)
+                    Text(provider == "local" ? "AIki Preview · local" : modelName).font(.caption.weight(.medium)).lineLimit(1)
+                    Image(systemName: "chevron.down").font(.caption2)
+                }.foregroundStyle(.white.opacity(0.85))
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(Color(white: 0.11), in: Capsule())
+                .overlay(Capsule().strokeBorder(.white.opacity(0.08)))
+            }
+            Text(persona).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Spacer()
+        }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 680)
     }
     var welcome: some View {
-        VStack(spacing: 14) {
-            AikiLogo(size: 96)
-            Text("Olá, eu sou a Aiki ✨").font(.title.bold()).foregroundStyle(.white)
-            Text("Escreve e vê o AIki Preview responder em tempo real.\nExperimenta: \"Que horas são no Japão?\"")
-                .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
-            ForEach(store.prompts.prefix(4), id: \.self) { p in
-                Button { input = p } label: {
-                    Text(p).frame(maxWidth: .infinity, alignment: .leading).padding(12).glass(16).foregroundStyle(.white)
+        VStack(alignment: .leading, spacing: 18) {
+            Spacer(minLength: 48)
+            Text("Olá, Pan.").font(.title.weight(.semibold)).foregroundStyle(.white)
+            Text("Pergunta, cria HTML ou SVG, escolhe um modelo ou guarda no GitHub — tudo aqui, sem sair da conversa.")
+                .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 8) {
+                ForEach(store.prompts.prefix(4), id: \.self) { p in
+                    Button { input = p } label: {
+                        HStack { Text(p).font(.subheadline).multilineTextAlignment(.leading); Spacer(); Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.secondary) }
+                        .foregroundStyle(.white).padding(14).frame(maxWidth: .infinity, alignment: .leading).glass(16)
+                    }
                 }
             }
-        }.padding(.top, 30)
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
     func bubble(_ m: ChatMessage) -> some View {
         HStack {
-            if m.role == "user" { Spacer(minLength: 40) }
+            if m.role == "user" { Spacer(minLength: 48) }
             VStack(alignment: .leading, spacing: 8) {
                 Text(m.text).textSelection(.enabled).foregroundStyle(.white)
                 if let html = extractCode(m.text, lang: "html") {
@@ -108,19 +130,33 @@ struct ChatView: View {
                                          : AnyShapeStyle(.ultraThinMaterial),
                         in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.18)))
-            if m.role != "user" { Spacer(minLength: 40) }
+            if m.role != "user" { Spacer(minLength: 48) }
         }
     }
     var composer: some View {
-        HStack(spacing: 8) {
-            PhotosPicker(selection: $photo, matching: .images) { Image(systemName: "photo").font(.title3) }
-            Button { Task { await dictate() } } label: { Image(systemName: listening ? "mic.fill" : "mic").font(.title3).foregroundStyle(listening ? .red : .primary) }
-            TextField("Pergunta à Aiki…", text: $input, axis: .vertical).lineLimit(1...5)
-                .padding(12).glass(20)
+        HStack(alignment: .bottom, spacing: 8) {
+            Menu {
+                Button { sheet = "models" } label: { Label("Modelos", systemImage: "cpu") }
+                Button { sheet = "studio" } label: { Label("Studio HTML / SVG / JS", systemImage: "paintbrush.pointed") }
+                Button { sheet = "github" } label: { Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right") }
+                Button { sheet = "tools" } label: { Label("Ferramentas", systemImage: "wrench.and.screwdriver") }
+                Divider()
+                PhotosPicker(selection: $photo, matching: .images) { Label("Foto (ler texto)", systemImage: "photo") }
+                Button { Task { await dictate() } } label: { Label(listening ? "A ouvir…" : "Ditar por voz", systemImage: "mic") }
+            } label: {
+                Image(systemName: "plus").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    .frame(width: 38, height: 38).background(Color(white: 0.13), in: Circle())
+            }
+            TextField("Mensagem para a Aiki", text: $input, axis: .vertical).lineLimit(1...5)
+                .padding(.horizontal, 14).padding(.vertical, 10)
+                .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(.white.opacity(0.08)))
             Button { Task { await send() } } label: {
-                Image(systemName: "arrow.up.circle.fill").font(.system(size: 34)).foregroundStyle(.pink)
+                Image(systemName: "arrow.up").font(.body.weight(.bold)).foregroundStyle(.white)
+                    .frame(width: 38, height: 38)
+                    .background(input.trimmingCharacters(in: .whitespaces).isEmpty ? Color(white: 0.18) : Color(hex: "8B7CF6"), in: Circle())
             }.disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || busy)
-        }.padding(.horizontal).padding(.bottom, 6)
+        }.padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: 680)
     }
     var historySheet: some View {
         NavigationStack {
@@ -215,7 +251,9 @@ extension Notification.Name { static let aikiGitHub = Notification.Name("aikiGit
 func localCreate(_ q: String) -> String {
     let low = q.lowercased()
     if low.contains("svg") {
-        return "Aqui está o teu SVG com preview ao vivo 🎨\n```svg\n<svg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF6FAE'/><stop offset='1' stop-color='#7C4DFF'/></linearGradient></defs><rect width='300' height='300' fill='#0B0E1A'/><circle cx='150' cy='140' r='80' fill='url(#g)'/><circle cx='120' cy='125' r='12' fill='#fff'/><circle cx='180' cy='125' r='12' fill='#fff'/><path d='M110 175 Q150 205 190 175' stroke='#fff' stroke-width='8' fill='none' stroke-linecap='round'/><text x='150' y='265' fill='#fff' font-size='22' text-anchor='middle' font-family='sans-serif'>Aiki</text></svg>\n```"
+        return "Aqui está o teu SVG com preview ao vivo 🎨\n```svg\n<svg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#8B7CF6'/><stop offset='1' stop-color='#5B4BC4'/></linearGradient></defs><rect width='300' height='300' fill='#111114'/><circle cx='150' cy='140' r='80' fill='url(#g)'/><circle cx='120' cy='125' r='12' fill='#fff'/><circle cx='180' cy='125' r='12' fill='#fff'/><path d='M110 175 Q150 205 190 175' stroke='#fff' stroke-width='8' fill='none' stroke-linecap='round'/><text x='150' y='265' fill='#fff' font-size='22' text-anchor='middle' font-family='sans-serif'>Aiki</text></svg>\n```"
     }
-    return "Aqui está o teu app HTML com preview ao vivo 📱\n```html\n<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:-apple-system;background:linear-gradient(160deg,#FF6FAE,#7C4DFF);color:#fff;display:grid;place-items:center;height:100vh;margin:0}button{font-size:22px;padding:16px 28px;border:0;border-radius:20px;background:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px)}</style></head><body><div style='text-align:center'><h1 id='n'>0</h1><button onclick='n.textContent=++c'>Toca-me ✨</button></div><script>let c=0</script></body></html>\n```"
+    return "Aqui está o teu app HTML com preview ao vivo 📱\n```html\n<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:-apple-system;background:#111114;color:#fff;display:grid;place-items:center;height:100vh;margin:0}button{font-size:22px;padding:16px 28px;border:0;border-radius:20px;background:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px)}</style></head><body><div style='text-align:center'><h1 id='n'>0</h1><button onclick='n.textContent=++c'>Toca-me ✨</button></div><script>let c=0</script></body></html>\n```"
 }
+
+struct SheetID: Identifiable { var id: String }

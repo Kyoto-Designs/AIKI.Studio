@@ -19,14 +19,14 @@ struct ToolsView: View {
                     tool("list.bullet.rectangle", "Prompts", "Biblioteca") { PromptsView() }
                     tool("folder", "Ficheiros", "Documentos do app") { FilesView() }
                     tool("clock", "Relógios", "Mundo ao vivo") { WorldClocksView() }
-                }.padding() }
+                }.padding(20).frame(maxWidth:680).frame(maxWidth:.infinity) }
             }.navigationTitle("Ferramentas")
         }
     }
     func tool<D: View>(_ icon: String, _ title: String, _ sub: String, @ViewBuilder dest: () -> D) -> some View {
         NavigationLink { dest() } label: {
             VStack(alignment: .leading, spacing: 8) {
-                Image(systemName: icon).font(.title).foregroundStyle(.pink)
+                Image(systemName: icon).font(.title).foregroundStyle(Color(hex: "8B7CF6"))
                 Text(title).bold().foregroundStyle(.white)
                 Text(sub).font(.caption).foregroundStyle(.white.opacity(0.7))
             }.frame(maxWidth: .infinity, alignment: .leading).padding(16).glass(20)
@@ -34,7 +34,7 @@ struct ToolsView: View {
     }
 }
 func toolPage<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
-    ZStack { AuroraBackground(); ScrollView { VStack(alignment: .leading, spacing: 14) { content() }.padding() } }
+    ZStack { AuroraBackground(); ScrollView { VStack(alignment: .leading, spacing: 14) { content() }.padding(20).frame(maxWidth:680).frame(maxWidth:.infinity) } }
         .navigationTitle(title)
 }
 
@@ -46,9 +46,9 @@ struct PomodoroView: View {
             Text(String(format: "%02d:%02d", seconds / 60, seconds % 60))
                 .font(.system(size: 72, weight: .bold, design: .rounded)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-            ProgressView(value: Double(25 * 60 - seconds), total: Double(25 * 60)).tint(.pink)
+            ProgressView(value: Double(25 * 60 - seconds), total: Double(25 * 60)).tint(Color(hex: "8B7CF6"))
             HStack {
-                Button(running ? "Pausar" : "Começar") { running.toggle() }.buttonStyle(.borderedProminent).tint(.pink)
+                Button(running ? "Pausar" : "Começar") { running.toggle() }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
                 Button("Repor") { seconds = 25 * 60; running = false }.buttonStyle(.bordered)
                 Button("5 min") { seconds = 5 * 60 }.buttonStyle(.bordered)
             }
@@ -65,7 +65,7 @@ struct NotesView: View {
             Button("Guardar nota") {
                 store.notes.insert(NoteItem(title: title.isEmpty ? "Nota" : title, body: bodyText), at: 0)
                 store.save(); title = ""; bodyText = ""
-            }.buttonStyle(.borderedProminent).tint(.pink)
+            }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
             ForEach(store.notes) { n in
                 VStack(alignment: .leading) { Text(n.title).bold().foregroundStyle(.white); Text(n.body).foregroundStyle(.white.opacity(0.85)) }
                     .frame(maxWidth: .infinity, alignment: .leading).padding(12).glass(16)
@@ -82,7 +82,7 @@ struct QRView: View {
             TextField("Texto ou link", text: $text).padding(12).glass(16)
             if let img = qrImage(text) {
                 Image(uiImage: img).interpolation(.none).resizable().scaledToFit()
-                    .frame(width: 260, height: 260).padding().background(.white, in: RoundedRectangle(cornerRadius: 20))
+                    .frame(maxWidth: 260).aspectRatio(1, contentMode: .fit).padding().background(.white, in: RoundedRectangle(cornerRadius: 20))
                     .frame(maxWidth: .infinity)
                 Button("Partilhar") { shareText(text) }.buttonStyle(.bordered)
             }
@@ -96,7 +96,7 @@ struct QRView: View {
     }
 }
 struct PaletteView: View {
-    @State var base = Color.pink
+    @State var base = Color(hex: "8B7CF6")
     var body: some View {
         toolPage("Paleta") {
             ColorPicker("Cor base", selection: $base).foregroundStyle(.white).padding(12).glass(16)
@@ -107,7 +107,7 @@ struct PaletteView: View {
                     .padding(10).glass(16)
             }
             Button("🎲 Aleatória") { base = Color(red: .random(in: 0...1), green: .random(in: 0...1), blue: .random(in: 0...1)) }
-                .buttonStyle(.borderedProminent).tint(.pink)
+                .buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
         }
     }
     var palette: [Color] {
@@ -128,7 +128,7 @@ struct FlashcardsView: View {
                 cards = text.components(separatedBy: "\n").compactMap { line in
                     let p = line.components(separatedBy: ":"); return p.count >= 2 ? (p[0], p.dropFirst().joined(separator: ":")) : nil
                 }; idx = 0; flipped = false
-            }.buttonStyle(.borderedProminent).tint(.pink)
+            }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
             if !cards.isEmpty {
                 Button { withAnimation(.spring) { flipped.toggle() } } label: {
                     Text(flipped ? cards[idx].1 : cards[idx].0).font(.title3.bold()).foregroundStyle(.white)
@@ -149,7 +149,7 @@ struct SummarizeView: View {
     var body: some View {
         toolPage("Resumir (local)") {
             TextEditor(text: $text).frame(height: 200).scrollContentBackground(.hidden).padding(8).glass(16)
-            Button("Resumir") { out = summarize(text) }.buttonStyle(.borderedProminent).tint(.pink)
+            Button("Resumir") { out = summarize(text) }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
             if !out.isEmpty { Text(out).foregroundStyle(.white).padding().glass(16) }
         }
     }
@@ -180,7 +180,7 @@ struct WebSearchView: View {
     var body: some View {
         toolPage("Pesquisa web") {
             HStack { TextField("Pesquisar…", text: $q).padding(12).glass(16)
-                Button("Ir") { Task { await search() } }.buttonStyle(.borderedProminent).tint(.pink) }
+                Button("Ir") { Task { await search() } }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6")) }
             if !out.isEmpty { Text(out).foregroundStyle(.white).padding().glass(16) }
         }
     }
@@ -210,7 +210,7 @@ struct PersonasView: View {
             TextField("Instrução (system prompt)", text: $prompt, axis: .vertical).padding(12).glass(16)
             Button("Adicionar persona") {
                 store.personas.append(Persona(name: name, icon: "sparkles", prompt: prompt)); store.save(); name = ""; prompt = ""
-            }.buttonStyle(.borderedProminent).tint(.pink).disabled(name.isEmpty)
+            }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6")).disabled(name.isEmpty)
         }
     }
 }
@@ -226,7 +226,7 @@ struct PromptsView: View {
                     .contextMenu { Button("Apagar", role: .destructive) { store.prompts.removeAll { $0 == p }; store.save() } }
             }
             HStack { TextField("Novo prompt…", text: $new).padding(12).glass(16)
-                Button("＋") { store.prompts.append(new); store.save(); new = "" }.buttonStyle(.borderedProminent).tint(.pink) }
+                Button("＋") { store.prompts.append(new); store.save(); new = "" }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6")) }
         }
     }
 }

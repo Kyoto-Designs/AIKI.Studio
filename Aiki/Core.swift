@@ -7,24 +7,15 @@ struct GlassCard: ViewModifier {
     var radius: CGFloat = 24
     func body(content: Content) -> some View {
         content
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.22), lineWidth: 1))
-            .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+            .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.08), lineWidth: 1))
+            
     }
 }
 extension View { func glass(_ r: CGFloat = 24) -> some View { modifier(GlassCard(radius: r)) } }
 
 struct AuroraBackground: View {
-    @AppStorage("accentHex") var accentHex = "FF6FAE"
-    var body: some View {
-        let a = Color(hex: accentHex)
-        ZStack {
-            Color(red: 0.03, green: 0.04, blue: 0.09).ignoresSafeArea()
-            Circle().fill(a.opacity(0.55)).frame(width: 420, height: 420).blur(radius: 110).offset(x: -140, y: -280)
-            Circle().fill(Color.blue.opacity(0.45)).frame(width: 460, height: 460).blur(radius: 120).offset(x: 170, y: 60)
-            Circle().fill(Color.purple.opacity(0.4)).frame(width: 380, height: 380).blur(radius: 110).offset(x: -120, y: 340)
-        }.ignoresSafeArea()
-    }
+    var body: some View { Color(red: 0.055, green: 0.055, blue: 0.065).ignoresSafeArea() }
 }
 extension Color {
     init(hex: String) {
@@ -113,7 +104,7 @@ struct WebPreview: UIViewRepresentable {
     func updateUIView(_ w: WKWebView, context: Context) { w.loadHTMLString(html, baseURL: nil) }
 }
 func wrapHTML(_ body: String) -> String {
-    "<meta name='viewport' content='width=device-width,initial-scale=1'><style>body{margin:0;font-family:-apple-system;background:#0b0e1a;color:#fff}svg{width:100%;height:auto}</style>" + body
+    "<meta name='viewport' content='width=device-width,initial-scale=1'><style>body{margin:0;font-family:-apple-system;background:#111114;color:#fff}svg{width:100%;height:auto}</style>" + body
 }
 func extractCode(_ text: String, lang: String) -> String? {
     guard let r = text.range(of: "```" + lang) else { return nil }

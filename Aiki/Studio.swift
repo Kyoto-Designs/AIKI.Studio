@@ -26,7 +26,7 @@ struct StudioView: View {
                                 Button(s) { svg = svgPreset(s) }.buttonStyle(.bordered)
                             } }
                         case 2: editor($js, "JavaScript")
-                            Button("▶ Executar") { runJS() }.buttonStyle(.borderedProminent).tint(.pink)
+                            Button("▶ Executar") { runJS() }.buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6"))
                             Text(jsOut).font(.system(.body, design: .monospaced)).frame(maxWidth: .infinity, alignment: .leading).padding().glass(16).foregroundStyle(.white)
                         case 3: editor($md, "Markdown"); WebPreview(html: wrapHTML(mdToHTML(md))).frame(height: 340).clipShape(RoundedRectangle(cornerRadius: 20))
                         default: imageStudio
@@ -35,7 +35,7 @@ struct StudioView: View {
                             Button("Partilhar código") { shareText(tab == 1 ? svg : tab == 2 ? js : tab == 3 ? md : code) }
                             Button("Guardar no GitHub") { NotificationCenter.default.post(name: .aikiGitHub, object: tab == 1 ? svg : code) }
                         }.buttonStyle(.bordered)
-                    }.padding() }
+                    }.padding(20).frame(maxWidth:680).frame(maxWidth:.infinity) }
                 }
             }.navigationTitle("Studio")
         }
@@ -51,7 +51,7 @@ struct StudioView: View {
         VStack(spacing: 12) {
             TextField("Descreve a imagem…", text: $imgPrompt, axis: .vertical).padding(12).glass(16)
             Button(imgBusy ? "A gerar…" : "🎨 Gerar imagem (HF)") { Task { await genImage() } }
-                .buttonStyle(.borderedProminent).tint(.pink).disabled(imgBusy)
+                .buttonStyle(.borderedProminent).tint(Color(hex: "8B7CF6")).disabled(imgBusy)
             Text("Usa o token Hugging Face dos Ajustes (modelo FLUX.1-schnell).").font(.caption).foregroundStyle(.white.opacity(0.7))
             if let imgData, let ui = UIImage(data: imgData) {
                 Image(uiImage: ui).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 20))

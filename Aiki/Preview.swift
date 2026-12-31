@@ -176,8 +176,8 @@ struct AikiPreviewCard: View {
     var isDay: Bool { (6...18).contains(hourInTZ) }
     var background: some View {
         LinearGradient(colors: r.kind == .clock || r.kind == .weather
-            ? (isDay ? [Color.orange, Color.pink, Color.blue] : [Color(red: 0.02, green: 0.03, blue: 0.12), Color.purple, Color.black])
-            : [Color.purple, Color.blue],
+            ? (isDay ? [Color(red:0.16,green:0.18,blue:0.24), Color(red:0.10,green:0.10,blue:0.13)] : [Color(red:0.05,green:0.05,blue:0.09), Color.black])
+            : [Color(red:0.13,green:0.12,blue:0.18), Color(red:0.08,green:0.08,blue:0.10)],
             startPoint: .topLeading, endPoint: .bottomTrailing)
     }
     var mainValue: String {
