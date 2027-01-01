@@ -375,6 +375,80 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
 }
+
+/* ===== Evolução referência: tokens semânticos + shell mobile ===== */
+:root{--bg-canvas:var(--bg);--bg-surface-1:var(--surface);--bg-surface-2:var(--surface2);--bg-surface-hover:var(--surface3);--border-subtle:var(--line);--text-primary:var(--text);--text-secondary:var(--muted);--accent:var(--ice);--pill:9999px}
+main{background:radial-gradient(720px 420px at 50% -60px,rgba(155,191,255,.10),transparent 65%),var(--bg-canvas)}
+.topbar{background:transparent;border-bottom-color:transparent}
+.brand-orb{display:none}
+.incognito-on #incognitoBtn{background:var(--ice);color:var(--ice-ink)}
+.incognito-banner{display:none;margin:18px 0 0;padding:12px 16px;border:1px dashed rgba(155,191,255,.45);border-radius:16px;color:var(--text2);font-size:13.5px;background:rgba(155,191,255,.06)}
+body.incognito .incognito-banner{display:block}
+.composer{border-radius:28px;background:rgba(35,38,47,.92);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.composer-zone{background:transparent}
+.send-btn{border-radius:50%;background:#f4f6fa;color:#101114}
+.send-btn.stop{background:var(--surface3);color:var(--text)}
+.plus-pop,.slash-menu{position:absolute;left:6px;bottom:calc(100% + 10px);width:min(300px,86vw);background:rgba(35,38,47,.96);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:18px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(6px) scale(.98);pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;z-index:30}
+.plus-pop.open,.slash-menu.open{opacity:1;transform:none;pointer-events:auto}
+.composer-wrap{position:relative}
+.pop-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:550;color:var(--text);min-height:46px;transition:background .13s}
+.pop-item:hover,.pop-item.sel{background:rgba(255,255,255,.07)}
+.pop-item svg.ic{color:var(--ice)}
+.pop-item small{display:block;color:var(--muted);font-size:12px;font-weight:450}
+.pop-item .slash-cmd{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.bottom-nav{display:none}
+.rows-group{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2);margin-bottom:14px}
+.set-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);min-height:64px;transition:background .13s}
+.set-row:last-child{border-bottom:0}.set-row:hover{background:rgba(255,255,255,.035)}
+.set-row .sr-ic{width:38px;height:38px;border-radius:12px;background:var(--ice-dim);color:var(--ice);display:grid;place-items:center;flex:none}
+.set-row b{display:block;font-size:14.5px;font-weight:600}
+.set-row small{color:var(--muted);font-size:12.5px;line-height:1.45;display:block}
+.set-row .sr-main{flex:1;min-width:0}
+.set-row>svg.ic{color:var(--faint);width:16px;height:16px}
+.settings-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 24px}
+.settings-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top center;border:1px solid var(--line2)}
+.settings-head b{font-size:19px;margin-top:12px}
+.settings-head small{color:var(--muted)}
+.mr-avatar{width:42px;height:42px;border-radius:14px;background:var(--ice-dim);color:var(--ice);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.skill-blob{width:42px;height:42px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;display:grid;place-items:center;color:#0d1526;flex:none}
+.proj-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.proj-form input{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;outline:none}
+.proj-form input:focus{border-color:rgba(155,191,255,.55)}
+@media(max-width:768px){
+ .topbar{height:auto;min-height:104px;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;position:relative}
+ .topbar .icon-btn{width:48px;height:48px;border-radius:50%;background:rgba(42,46,56,.78);backdrop-filter:blur(12px);border:1px solid var(--line2)}
+ #paletteBtn,#inspectorBtn,#collapseBtn{display:none}
+ .brand-orb{display:block;position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:58px;height:58px;border-radius:50%;overflow:hidden;border:1px solid var(--line2);background:var(--surface)}
+ .brand-orb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+ .model-pill{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(42,46,56,.88);backdrop-filter:blur(12px);max-width:72vw;padding:8px 16px;font-size:14px;z-index:2}
+ .topbar .spacer{flex:1}
+ aside.sidebar{width:100vw;max-width:none;box-shadow:none;background:radial-gradient(640px 420px at 50% -80px,rgba(155,191,255,.10),transparent 65%),var(--bg)}
+ .side-scroll{padding:calc(16px + env(safe-area-inset-top)) 20px 110px}
+ .brand{padding-bottom:20px}.brand-name{font-size:20px}
+ .nav-item{font-size:16px;min-height:48px;border-radius:14px;padding:10px 12px}
+ .side-label{font-size:12px;padding-top:22px}
+ .conv{min-height:44px;font-size:14.5px}
+ .new-btn{position:absolute;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));width:auto;background:#f4f6fa;color:#101114;border:0;border-radius:var(--pill);padding:14px 22px;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:5}
+ .new-btn kbd{display:none}
+ .side-foot{display:none}
+ .empty{padding-top:4vh;text-align:center}
+ .empty-art{margin:0 auto 22px;border-radius:50%;width:112px;height:112px}
+ .empty p{margin-left:auto;margin-right:auto}
+ .suggestions{text-align:left}
+ .composer-zone{padding:6px 12px calc(76px + env(safe-area-inset-bottom))}
+ .composer-note{display:none}
+ .mode-seg{display:none}
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:rgba(16,17,20,.86);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+ .bottom-nav .bn-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:520px;margin:0 auto}
+ .bn-pill{position:absolute;top:0;left:0;width:25%;height:48px;border-radius:var(--pill);background:var(--surface3);transition:transform .26s var(--ease),opacity .2s}
+ .bn-item{position:relative;z-index:1;height:48px;display:grid;place-items:center;color:var(--muted);border-radius:var(--pill);transition:color .18s}
+ .bn-item.active{color:var(--text)}
+ .bn-item svg.ic{width:23px;height:23px}
+ .page-column{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .scroll-down{bottom:190px}
+ body.drawer .bottom-nav{display:none}
+ #toasts{top:calc(116px + env(safe-area-inset-top));right:12px}
+}
 </style>
 </head>
 <body data-state="idle">
@@ -393,11 +467,13 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
   <div class="side-label">Workspace</div>
   <nav aria-label="Seções">
    <button class="nav-item active" data-view="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg><span>Conversas</span></button>
+   <button class="nav-item" data-view="skills"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg><span>Skills</span></button>
+   <button class="nav-item" data-view="projects"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 10.5v7A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5Z"/></svg><span>Projetos</span></button>
    <button class="nav-item" data-view="chibi"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 17.5 19Z"/></svg><span>Chibi</span><span class="nav-badge" id="chibiBadge">Normal</span></button>
    <button class="nav-item" data-view="models"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg><span>Uso e modelos</span></button>
    <button class="nav-item" data-view="settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg><span>Configurações</span></button>
   </nav>
-  <div class="side-label">Histórico</div>
+  <div class="side-label">Recentes</div>
   <nav class="convs" id="convs" aria-label="Histórico de conversas"></nav>
  </div>
  <div class="side-foot">
@@ -415,12 +491,14 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
  <header class="topbar">
   <button class="icon-btn" id="menuBtn" aria-label="Abrir navegação"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="icon-btn" id="collapseBtn" aria-label="Recolher barra lateral" title="Recolher barra lateral"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button>
+  <div class="brand-orb" aria-hidden="true"><img alt="" data-art="normal"></div>
   <button class="model-pill" id="modelPill" aria-haspopup="true" title="Modelo selecionado — abrir Uso e modelos">
    <span class="mp-name" id="modelName">Carregando modelos…</span><span class="mp-tier" id="modelTier" hidden></span>
    <svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
   </button>
   <div class="spacer"></div>
   <span class="session-chip" id="sessionChip">sessão: 0 tokens</span>
+  <button class="icon-btn" id="incognitoBtn" aria-label="Modo incógnito — conversa fora do histórico" aria-pressed="false" title="Modo incógnito"><svg class="ic" viewBox="0 0 24 24"><path d="M3 15c2.5-4.5 5.5-7 9-7s6.5 2.5 9 7"/><circle cx="7.5" cy="17.5" r="2.6"/><circle cx="16.5" cy="17.5" r="2.6"/><path d="M10.1 17.5h3.8"/></svg></button>
   <button class="icon-btn" id="paletteBtn" aria-label="Buscar e comandos (Ctrl+K)" title="Buscar e comandos"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   <button class="icon-btn" id="inspectorBtn" aria-label="Painel de informações" aria-pressed="false" title="Painel de informações"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14.5 4v16"/></svg></button>
  </header>
@@ -443,6 +521,7 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
       <button class="suggestion" data-prompt="Crie algo novo para mim: "><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg><span><b>Criar algo novo</b><br><small>Histórias, planos e projetos</small></span></button>
      </div>
     </div>
+    <div class="incognito-banner" role="status"><b>Modo incógnito.</b> Esta conversa não entra no histórico e some ao sair do modo.</div>
     <div class="messages" id="messages" aria-live="polite"></div>
    </div>
   </div>
@@ -454,10 +533,12 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
      <span id="attachName">Imagem anexada</span>
      <button id="attachRemove" aria-label="Remover imagem anexada"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+    <div class="plus-pop" id="plusPop" role="menu" aria-label="Ações do composer"></div>
+    <div class="slash-menu" id="slashMenu" role="listbox" aria-label="Skills"></div>
     <form class="composer" id="composer">
      <textarea id="prompt" rows="1" placeholder="Pergunte qualquer coisa…" aria-label="Mensagem para a Aiki"></textarea>
      <div class="composer-bar">
-      <button type="button" class="icon-btn" id="attachBtn" aria-label="Anexar imagem" title="Anexar imagem (modelos com visão)"><svg class="ic" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5 5 0 0 1-7-7L13 5.5a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.2-7.2"/></svg></button>
+      <button type="button" class="icon-btn" id="attachBtn" aria-label="Mais ações" aria-haspopup="true" title="Anexar, skills e projetos"><svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 5v14M5 12h14"/></svg></button>
       <input type="file" id="attachInput" accept="image/*" hidden>
       <div class="mode-seg" role="group" aria-label="Forma da Aiki">
        <button type="button" id="modeNormal" class="active" aria-pressed="true">Normal</button>
@@ -522,13 +603,39 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
   </div></div>
  </section>
 
+
+ <!-- SKILLS -->
+ <section class="view" id="view-skills" aria-label="Skills">
+  <div class="scroll"><div class="page-column">
+   <h1>Skills</h1>
+   <p class="lede">Atalhos locais de instrução. Toque numa skill ou digite <b>/</b> no composer — a instrução entra na sua mensagem e você completa com o conteúdo.</p>
+   <div class="rows-group" id="skillList"></div>
+  </div></div>
+ </section>
+
+ <!-- PROJECTS -->
+ <section class="view" id="view-projects" aria-label="Projetos">
+  <div class="scroll"><div class="page-column">
+   <h1>Projetos</h1>
+   <p class="lede">Organize conversas por projeto. Tudo fica salvo só neste navegador.</p>
+   <form class="proj-form" id="projForm">
+    <input id="projName" type="text" placeholder="Nome do novo projeto" aria-label="Nome do novo projeto" maxlength="60" autocomplete="off">
+    <button class="btn btn-primary" type="submit">+ Novo projeto</button>
+   </form>
+   <div class="rows-group" id="projectList"></div>
+   <div id="projectDetail"></div>
+  </div></div>
+ </section>
+
  <!-- SETTINGS -->
  <section class="view" id="view-settings" aria-label="Configurações">
   <div class="scroll"><div class="page-column">
    <h1>Configurações</h1>
    <p class="lede">Cada pessoa usa a própria chave xKiro. Ela fica salva só neste navegador, é enviada apenas ao proxy seguro da Aiki para repassar à xKiro, e nunca fica no GitHub nem no código.</p>
 
-   <div class="section-title">Conta xKiro</div>
+   <div class="settings-head"><img alt="" data-art="normal"><b>Minha conta</b><small>Conta e preferências da Aiki neste navegador</small></div>
+   <div class="rows-group" id="settingsRows"></div>
+   <div class="section-title" id="sec-account">Conta xKiro</div>
    <div class="card">
     <div class="conn-status"><span class="dot off" id="connDot2"></span><span id="connText2">Nenhuma chave salva neste navegador.</span></div>
     <div class="field">
@@ -543,7 +650,7 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
     </div>
    </div>
 
-   <div class="section-title">Geração</div>
+   <div class="section-title" id="sec-gen">Geração</div>
    <div class="card">
     <div class="field">
      <label for="tempInput">Temperatura: <span id="tempVal">0.7</span></label>
@@ -557,7 +664,7 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
     </div>
    </div>
 
-   <div class="section-title">Voz</div>
+   <div class="section-title" id="sec-voice">Voz</div>
    <div class="card">
     <div class="switch-row">
      <div class="sr-text"><b>Ler respostas em voz alta</b><small>Usa a voz do navegador ao terminar cada resposta.</small></div>
@@ -565,7 +672,7 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
     </div>
    </div>
 
-   <div class="section-title">Dados locais</div>
+   <div class="section-title" id="sec-data">Dados locais</div>
    <div class="card">
     <p class="list-note" style="margin-top:0">Conversas, chave e preferências vivem apenas no armazenamento local deste navegador.</p>
     <button class="btn btn-danger" id="clearData">Apagar conversas e dados locais</button>
@@ -580,6 +687,13 @@ body.chibi .chibi-art img.chibi{opacity:1;transform:none}
 </aside>
 </div>
 
+<nav class="bottom-nav" aria-label="Navegação inferior"><div class="bn-track" id="bnTrack">
+ <span class="bn-pill" id="bnPill" aria-hidden="true"></span>
+ <button class="bn-item active" data-bn="chat" aria-label="Chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg></button>
+ <button class="bn-item" data-bn="projects" aria-label="Projetos"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 10.5v7A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5Z"/><path d="M12 12v5M9.5 14.5h5"/></svg></button>
+ <button class="bn-item" data-bn="chibi" aria-label="Chibi"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 17.5 19Z"/><circle cx="10" cy="14.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".6" fill="currentColor"/></svg></button>
+ <button class="bn-item" data-bn="settings" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+</div></nav>
 <div class="palette-back" id="paletteBack">
  <div class="palette" role="dialog" aria-modal="true" aria-label="Buscar e comandos">
   <input id="paletteInput" type="text" placeholder="Buscar conversas ou comandos…" autocomplete="off" aria-label="Buscar conversas ou comandos">
@@ -617,9 +731,11 @@ const ICONS={
  trash:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>'
 };
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function activeConv(){return conversations.find(c=>c.id===activeId)}
+let incognitoConv=null;
+function activeConv(){return incognitoConv||conversations.find(c=>c.id===activeId)}
 function saveConvs(){store.set("conversations",conversations.slice(0,60));store.set("activeId",activeId)}
 function ensureConv(){
+ if(incognitoConv)return;
  if(!activeConv()){
   if(conversations.length){activeId=conversations[0].id}
   else{const c={id:uid(),title:"Nova conversa",messages:[],created:Date.now()};conversations=[c];activeId=c.id}
@@ -645,7 +761,10 @@ function showView(view){
  $$(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));
  document.body.classList.remove("drawer");
  if(view==="models"){renderModels();loadUsage()}
- if(view==="settings")renderSettings();
+ if(view==="settings"){renderSettings();if(typeof renderSettingsRows==="function")renderSettingsRows()}
+ if(view==="skills"&&typeof renderSkills==="function")renderSkills();
+ if(view==="projects"&&typeof renderProjects==="function")renderProjects();
+ if(typeof updateBottomNav==="function")updateBottomNav(view);
  if(view==="chat")requestAnimationFrame(()=>{if(stickBottom)scrollToBottom(false)});
 }
 $$(".nav-item").forEach(n=>n.onclick=()=>showView(n.dataset.view));
@@ -712,6 +831,7 @@ setMode(store.get("chibi",false),false);
 /* ---------- Conversations ---------- */
 function newConversation(chibi){
  if(generating&&aborter)aborter.abort();
+ if(incognitoConv)setIncognito(false,false);
  const c={id:uid(),title:"Nova conversa",messages:[],created:Date.now()};
  conversations.unshift(c);activeId=c.id;saveConvs();
  if(chibi!==undefined)setMode(chibi,false);
@@ -974,7 +1094,7 @@ function renderModels(){
   b.setAttribute("role","option");b.setAttribute("aria-selected",m.id===modelId);
   const price=m.pricing?"entrada $"+(m.pricing.input??"—")+" · saída $"+(m.pricing.output??"—")+" /1M tokens":"preço não informado";
   const caps=capsText(m);
-  b.innerHTML='<div class="mr-main"><div class="mr-name">'+escapeHtml(m.display_name||m.id)+
+  b.innerHTML='<span class="mr-avatar" aria-hidden="true">'+escapeHtml((m.display_name||m.id).trim().charAt(0).toUpperCase())+'</span><div class="mr-main"><div class="mr-name">'+escapeHtml(m.display_name||m.id)+
    '<span class="tier'+(isFree(m)?"":" paid")+'">'+(isFree(m)?"GRÁTIS":"PAGO")+"</span></div>"+
    '<div class="mr-id">'+escapeHtml(m.id)+"</div>"+
    '<div class="mr-meta">Contexto '+fmtCtx(m.context_length)+" · saída até "+fmtCtx(m.max_output_tokens)+" · "+escapeHtml(price)+(caps?" · "+escapeHtml(caps):"")+"</div></div>"+
@@ -1353,7 +1473,7 @@ function clearAttachment(){
  $("#attachInput").value="";
  updateSendState();
 }
-$("#attachBtn").onclick=()=>$("#attachInput").click();
+$("#attachBtn").onclick=e=>{e.stopPropagation();togglePlusPop()};
 $("#attachRemove").onclick=clearAttachment;
 $("#attachInput").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];
@@ -1418,7 +1538,10 @@ function paletteActions(){
   {icon:ICONS.cloud,label:document.body.classList.contains("chibi")?"Voltar para Aiki Normal":"Ativar Aiki Chibi",sub:"forma",run:()=>setMode(!document.body.classList.contains("chibi"))},
   {icon:ICONS.chart,label:"Uso e modelos",sub:"seção",run:()=>showView("models")},
   {icon:ICONS.gear,label:"Configurações e chave xKiro",sub:"seção",run:()=>showView("settings")},
-  {icon:ICONS.cloud,label:"Seção Chibi",sub:"seção",run:()=>showView("chibi")}
+  {icon:ICONS.cloud,label:"Seção Chibi",sub:"seção",run:()=>showView("chibi")},
+  {icon:ICONS.plus,label:"Skills",sub:"seção",run:()=>showView("skills")},
+  {icon:ICONS.chat,label:"Projetos",sub:"seção",run:()=>showView("projects")},
+  {icon:ICONS.cloud,label:incognitoConv?"Sair do modo incógnito":"Modo incógnito",sub:"privacidade",run:()=>setIncognito(!incognitoConv)}
  ];
  conversations.forEach(c=>actions.push({
   icon:ICONS.chat,label:c.title||"Conversa",sub:"conversa",
@@ -1477,6 +1600,159 @@ if(window.visualViewport){
 }
 window.addEventListener("resize",syncViewportHeight);
 syncViewportHeight();
+
+
+/* ---------- Skills locais (slash) ---------- */
+const SKILLS=[
+ {cmd:"/resumir",name:"Resumir texto",desc:"O essencial e os pontos-chave, sem enrolação.",color:"#9BBFFF",tpl:"Resuma o texto abaixo de forma clara, com os pontos principais em tópicos:\n\n"},
+ {cmd:"/reescrever",name:"Reescrever com clareza",desc:"Mesmo sentido, escrita mais limpa e natural.",color:"#c4a7f5",tpl:"Reescreva o texto abaixo com mais clareza, mantendo o sentido e o tom:\n\n"},
+ {cmd:"/explicar-codigo",name:"Explicar código",desc:"O que o código faz, passo a passo.",color:"#5fd68b",tpl:"Explique o código abaixo passo a passo, de forma simples:\n\n```\n\n```"},
+ {cmd:"/quiz",name:"Quiz de estudo",desc:"Perguntas com gabarito a partir das suas notas.",color:"#e8c268",tpl:"Transforme o conteúdo abaixo num quiz de estudo com perguntas e gabarito no fim:\n\n"},
+ {cmd:"/traduzir",name:"Traduzir",desc:"Tradução natural, sem perder o tom.",color:"#f0a6c0",tpl:"Traduza o texto abaixo de forma natural (indique o idioma de destino):\n\n"},
+ {cmd:"/ideias",name:"Explorar ideias",desc:"Caminhos criativos a partir de um tema.",color:"#8fd8d2",tpl:"Me ajude a explorar ideias criativas sobre: "}
+];
+function applySkill(sk){
+ showView("chat");
+ const t=$("#prompt");t.value=sk.tpl;autoGrow();updateSendState();closePops();
+ t.focus();t.setSelectionRange(t.value.length,t.value.length);
+ toast("Skill "+sk.cmd+" aplicada — completa com o teu conteúdo.");
+}
+function renderSkills(){
+ const box=$("#skillList");box.innerHTML="";
+ SKILLS.forEach(sk=>{
+  const b=document.createElement("button");b.className="set-row";
+  b.innerHTML='<span class="skill-blob" style="background:'+sk.color+'"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>'+
+   '<span class="sr-main"><b>'+escapeHtml(sk.name)+'</b><small>'+escapeHtml(sk.desc)+' · '+escapeHtml(sk.cmd)+'</small></span>'+
+   '<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+  b.onclick=()=>applySkill(sk);box.appendChild(b);
+ });
+}
+function renderSlashMenu(){
+ const v=$("#prompt").value,menu=$("#slashMenu");
+ if(!v.startsWith("/")||v.includes("\n")||v.includes(" ")){menu.classList.remove("open");return}
+ const list=SKILLS.filter(sk=>sk.cmd.startsWith(v.toLowerCase()));
+ if(!list.length){menu.classList.remove("open");return}
+ menu.innerHTML="";
+ list.forEach((sk,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="pop-item"+(i===0?" sel":"");
+  b.innerHTML='<span><b>'+escapeHtml(sk.name)+'</b><small>'+escapeHtml(sk.desc)+'</small></span><span class="slash-cmd">'+escapeHtml(sk.cmd)+'</span>';
+  b.onclick=()=>applySkill(sk);menu.appendChild(b);
+ });
+ menu.classList.add("open");
+}
+$("#prompt").addEventListener("input",renderSlashMenu);
+
+/* ---------- Projetos locais ---------- */
+let projects=store.get("projects",[]);if(!Array.isArray(projects))projects=[];
+let openProjectId="";
+function saveProjects(){store.set("projects",projects)}
+function projCount(id){return conversations.filter(c=>c.projectId===id).length}
+function renderProjects(){
+ const box=$("#projectList");box.innerHTML="";
+ if(!projects.length)box.innerHTML='<div class="palette-empty">Nenhum projeto ainda. Cria o primeiro acima.</div>';
+ projects.forEach(pr=>{
+  const b=document.createElement("button");b.className="set-row";
+  b.innerHTML='<span class="sr-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 10.5v7A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5Z"/></svg></span>'+
+   '<span class="sr-main"><b>'+escapeHtml(pr.name)+'</b><small>'+projCount(pr.id)+' conversa(s)</small></span>'+
+   '<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+  b.onclick=()=>{openProjectId=openProjectId===pr.id?"":pr.id;renderProjects()};
+  box.appendChild(b);
+ });
+ renderProjectDetail();
+}
+function renderProjectDetail(){
+ const box=$("#projectDetail");box.innerHTML="";
+ const pr=projects.find(p=>p.id===openProjectId);if(!pr)return;
+ const title=document.createElement("div");title.className="section-title";title.textContent="Projeto: "+pr.name;box.appendChild(title);
+ const row=document.createElement("div");row.className="btn-row";row.style.marginBottom="14px";
+ const nb=document.createElement("button");nb.className="btn btn-primary";nb.textContent="Nova conversa neste projeto";
+ nb.onclick=()=>{newConversation();const c=activeConv();if(c){c.projectId=pr.id;saveConvs();renderConvs()}toast("Conversa criada no projeto "+pr.name+".")};
+ const del=document.createElement("button");del.className="btn btn-danger";del.textContent="Apagar projeto";
+ del.onclick=()=>{projects=projects.filter(p=>p.id!==pr.id);conversations.forEach(c=>{if(c.projectId===pr.id)delete c.projectId});openProjectId="";saveProjects();saveConvs();renderProjects();toast("Projeto apagado. As conversas continuam no histórico.")};
+ row.append(nb,del);box.appendChild(row);
+ const group=document.createElement("div");group.className="rows-group";
+ if(!conversations.length)group.innerHTML='<div class="palette-empty">Nenhuma conversa ainda.</div>';
+ conversations.forEach(c=>{
+  const inProj=c.projectId===pr.id;
+  const b=document.createElement("button");b.className="set-row";
+  b.innerHTML='<span class="sr-ic">'+ICONS.chat+'</span><span class="sr-main"><b>'+escapeHtml(c.title||"Conversa")+'</b><small>'+(inProj?"Neste projeto — tocar para remover":"Tocar para associar a este projeto")+'</small></span>'+(inProj?'<span class="tier">NO PROJETO</span>':"");
+  b.onclick=()=>{if(inProj)delete c.projectId;else c.projectId=pr.id;saveConvs();renderProjects()};
+  group.appendChild(b);
+ });
+ box.appendChild(group);
+}
+$("#projForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("#projName").value.trim();if(!name)return toast("Dá um nome ao projeto.",true);
+ const pr={id:uid(),name,created:Date.now()};projects.unshift(pr);openProjectId=pr.id;
+ $("#projName").value="";saveProjects();renderProjects();
+ toast("Projeto "+name+" criado.");
+});
+
+/* ---------- Incógnito ---------- */
+function setIncognito(on,announce=true){
+ if(generating&&aborter)aborter.abort();
+ incognitoConv=on?{id:"incognito",title:"Incógnito",messages:[],created:Date.now()}:null;
+ document.body.classList.toggle("incognito",on);
+ document.body.classList.toggle("incognito-on",on);
+ $("#incognitoBtn").setAttribute("aria-pressed",on);
+ renderMessages();showView("chat");
+ if(announce)toast(on?"Modo incógnito: esta conversa não entra no histórico.":"Saiu do modo incógnito. A conversa temporária foi descartada.");
+}
+$("#incognitoBtn").onclick=()=>setIncognito(!incognitoConv);
+
+/* ---------- Popover do + ---------- */
+function closePops(){$("#plusPop").classList.remove("open");$("#slashMenu").classList.remove("open")}
+function togglePlusPop(){
+ const pop=$("#plusPop"),open=pop.classList.contains("open");
+ closePops();if(open)return;
+ pop.innerHTML="";
+ const items=[
+  {icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 12h7M9 16h5"/></svg>',label:"Anexar imagem",sub:"Para modelos com visão",run:()=>$("#attachInput").click()},
+  {icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>',label:"Usar skill",sub:"Ou digite / no composer",run:()=>showView("skills")},
+  {icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 10.5v7A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5Z"/></svg>',label:"Projetos",sub:"Organizar conversas",run:()=>showView("projects")},
+  {icon:ICONS.cloud,label:document.body.classList.contains("chibi")?"Voltar para Normal":"Forma Chibi",sub:"Trocar a forma da Aiki",run:()=>setMode(!document.body.classList.contains("chibi"))},
+  {icon:ICONS.plus,label:"Nova conversa",sub:"Começar do zero",run:()=>newConversation()}
+ ];
+ items.forEach(it=>{
+  const b=document.createElement("button");b.type="button";b.className="pop-item";b.setAttribute("role","menuitem");
+  b.innerHTML=it.icon+'<span><b>'+escapeHtml(it.label)+'</b><small>'+escapeHtml(it.sub)+'</small></span>';
+  b.onclick=()=>{closePops();it.run()};pop.appendChild(b);
+ });
+ pop.classList.add("open");
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".composer-wrap"))closePops()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePops()});
+
+/* ---------- Bottom nav mobile ---------- */
+const BN_ORDER=["chat","projects","chibi","settings"];
+function updateBottomNav(view){
+ const i=BN_ORDER.indexOf(view);
+ $$(".bn-item").forEach(b=>b.classList.toggle("active",b.dataset.bn===view));
+ const pill=$("#bnPill");
+ pill.style.opacity=i<0?"0":"1";
+ if(i>=0)pill.style.transform="translateX("+(i*100)+"%)";
+}
+$$(".bn-item").forEach(b=>b.onclick=()=>showView(b.dataset.bn));
+
+/* ---------- Settings em rows ---------- */
+function renderSettingsRows(){
+ const box=$("#settingsRows");if(!box)return;box.innerHTML="";
+ const hasKey=!!store.get("key","");
+ const rows=[
+  {icon:ICONS.gear,title:"Conta xKiro",sub:hasKey?"Chave salva neste navegador":"Nenhuma chave salva — toca para configurar",target:"sec-account"},
+  {icon:ICONS.chart,title:"Modelo e uso",sub:(currentModel()?(currentModel().display_name||modelId):"Escolher modelo")+" · limites e tokens",run:()=>showView("models")},
+  {icon:ICONS.chat,title:"Geração",sub:"Temperatura e esforço de raciocínio",target:"sec-gen"},
+  {icon:ICONS.speak,title:"Voz",sub:settings.tts?"Leitura automática ligada":"Leitura automática desligada",target:"sec-voice"},
+  {icon:ICONS.trash,title:"Dados locais",sub:"Conversas, projetos e preferências neste navegador",target:"sec-data"}
+ ];
+ rows.forEach(r=>{
+  const b=document.createElement("button");b.className="set-row";
+  b.innerHTML='<span class="sr-ic">'+r.icon+'</span><span class="sr-main"><b>'+escapeHtml(r.title)+'</b><small>'+escapeHtml(r.sub)+'</small></span><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+  b.onclick=()=>{if(r.run)r.run();else document.getElementById(r.target)?.scrollIntoView({behavior:"smooth",block:"start"})};
+  box.appendChild(b);
+ });
+}
 
 /* ---------- Init ---------- */
 ensureConv();
